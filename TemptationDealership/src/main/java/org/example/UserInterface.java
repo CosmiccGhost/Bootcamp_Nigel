@@ -36,34 +36,26 @@ switch (choice){
 
 
     case "2":
-        System.out.println("Finding vehicles by make/model");
-
+        processGetByMakeModelRequest(scanner);
         break;
 
-
     case "3":
-        System.out.println("Finding vehicles by year");
-
+        processGetByYearRequest(scanner);
         break;
 
 
     case "4":
-        System.out.println("Finding vehicles by color ");
-
+        processGetByColorRequest(scanner);
         break;
 
 
     case "5":
-        System.out.println("Finding vehicles by mileage");
-
-
+        processGetByMileageRequest(scanner);
         break;
 
 
     case "6":
-        System.out.println("Finding vehicles by type");
-
-
+        processGetByTypeRequest(scanner);
         break;
 
 
@@ -73,10 +65,8 @@ switch (choice){
 
 
     case "8":
-        System.out.println("Add a vehicle");
-
+        processAddVehicleRequest(scanner);
         break;
-
 
     case "9":
         System.out.println("remove a vehicle");
@@ -136,5 +126,95 @@ default:
         List<Vehicle> vehicles = dealership.getVehiclesByPrice(min, max);
 
         displayVehicles(vehicles);
+    }
+    private void processGetByMakeModelRequest(Scanner scanner) {
+
+        System.out.print("Enter vehicle make: ");
+        String make = scanner.nextLine().trim();
+
+        System.out.print("Enter vehicle model: ");
+        String model = scanner.nextLine().trim();
+
+        List<Vehicle> vehicles = dealership.getVehiclesByMakeModel(make, model);
+
+        displayVehicles(vehicles);
+    }
+    private void processGetByYearRequest(Scanner scanner) {
+
+        System.out.print("Enter minimum year: ");
+        int min = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter maximum year: ");
+        int max = Integer.parseInt(scanner.nextLine());
+
+        List<Vehicle> vehicles = dealership.getVehiclesByYear(min, max);
+
+        displayVehicles(vehicles);
+    }
+
+    private void processGetByColorRequest(Scanner scanner) {
+
+        System.out.print("Enter vehicle color: ");
+        String color = scanner.nextLine().trim();
+
+        List<Vehicle> vehicles = dealership.getVehiclesByColor(color);
+
+        displayVehicles(vehicles);
+    }
+    private void processGetByMileageRequest(Scanner scanner) {
+
+        System.out.print("Enter minimum mileage: ");
+        int min = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter maximum mileage: ");
+        int max = Integer.parseInt(scanner.nextLine());
+
+        List<Vehicle> vehicles = dealership.getVehiclesByMileage(min, max);
+
+        displayVehicles(vehicles);
+    }
+
+    private void processGetByTypeRequest(Scanner scanner) {
+
+        System.out.print("Enter vehicle type (car, truck, SUV, van): ");
+        String vehicleType = scanner.nextLine().trim();
+
+        List<Vehicle> vehicles = dealership.getVehiclesByType(vehicleType);
+
+        displayVehicles(vehicles);
+    }
+    private void processAddVehicleRequest(Scanner scanner) {
+
+        System.out.print("Enter VIN: ");
+        int vin = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter year: ");
+        int year = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter make: ");
+        String make = scanner.nextLine().trim();
+
+        System.out.print("Enter model: ");
+        String model = scanner.nextLine().trim();
+
+        System.out.print("Enter body style (car, truck, SUV, van): ");
+        String bodyStyle = scanner.nextLine().trim();
+
+        System.out.print("Enter color: ");
+        String color = scanner.nextLine().trim();
+
+        System.out.print("Enter mileage: ");
+        int odometer = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Enter price: ");
+        BigDecimal price = new BigDecimal(scanner.nextLine());
+
+        Vehicle vehicle = new Vehicle(
+                vin, year, make, model, bodyStyle, color, odometer, price
+        );
+
+        dealership.addVehicle(vehicle);
+
+        System.out.println("Vehicle added to inventory!");
     }
 }
