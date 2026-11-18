@@ -7,6 +7,6 @@ public class Dealership {
     public String address;
     private String number;
 
-
+List<Inventory> inventoryList = new ArrayList<Vehicle>();
 
 }
