@@ -87,4 +87,5 @@ public class Vehicle {
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
+
 }

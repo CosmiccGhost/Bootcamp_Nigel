@@ -3,6 +3,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
 
 public class Dealership {
     private String name;
@@ -55,5 +56,35 @@ public class Dealership {
 
     public void removeVehicle(Vehicle vehicle) {
 
+    }
+    public List<Vehicle> getVehiclesByPrice(BigDecimal min, BigDecimal max) {
+
+        List<Vehicle> results = new ArrayList<>();
+
+        for (Vehicle vehicle : inventory) {
+
+            if (vehicle.getPrice().compareTo(min) >= 0 &&
+                    vehicle.getPrice().compareTo(max) <= 0) {
+
+                results.add(vehicle);
+            }
+        }
+
+        return results;
+    }
+    public List<Vehicle> getVehiclesByMakeModel(String make, String model) {
+
+        List<Vehicle> results = new ArrayList<>();
+
+        for (Vehicle vehicle : inventory) {
+
+            if (vehicle.getMake().equalsIgnoreCase(make) &&
+                    vehicle.getModel().equalsIgnoreCase(model)) {
+
+                results.add(vehicle);
+            }
+        }
+
+        return results;
     }
 }
