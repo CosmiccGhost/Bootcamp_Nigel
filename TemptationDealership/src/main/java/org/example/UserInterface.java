@@ -212,8 +212,11 @@ default:
         Vehicle vehicle = new Vehicle(
                 vin, year, make, model, bodyStyle, color, odometer, price
         );
-
         dealership.addVehicle(vehicle);
+
+        DealershipFileManager fileManager = new DealershipFileManager();
+
+        fileManager.saveDealership(dealership);
 
         System.out.println("Vehicle added to inventory!");
     }

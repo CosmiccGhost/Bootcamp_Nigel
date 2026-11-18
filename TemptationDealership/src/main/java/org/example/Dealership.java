@@ -56,6 +56,8 @@ public class Dealership {
 
     public void removeVehicle(Vehicle vehicle) {
 
+        inventory.remove(vehicle);
+
     }
     public List<Vehicle> getVehiclesByPrice(BigDecimal min, BigDecimal max) {
 
