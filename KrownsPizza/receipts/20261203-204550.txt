@@ -1,0 +1,9 @@
+===== ORDER DETAILS =====
+16" Pizza
+Crust: Regular
+Stuffed Crust: No
+Toppings:
+- Chicken
+Price: $19.50
+-------------------------
+Total: $19.50

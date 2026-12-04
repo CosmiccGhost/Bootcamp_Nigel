@@ -1,0 +1,8 @@
+===== ORDER DETAILS =====
+8" Pizza
+Crust: Thin
+Stuffed Crust: No
+Toppings:
+Price: $8.50
+-------------------------
+Total: $8.50

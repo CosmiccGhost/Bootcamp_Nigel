@@ -1,0 +1,21 @@
+===== ORDER DETAILS =====
+8" Pizza
+Crust: Thin
+Stuffed Crust: Yes
+Toppings:
+- Extra Pepperoni
+- Extra Sausage
+- Extra Ham
+- Extra Bacon
+- Extra Chicken
+- Extra Meatball
+- Chicken
+- Pepperoni
+- Extra Mozzarella
+- Extra Parmesan
+- Goat Cheese
+- Onions
+- BBQ
+Price: $22.35
+-------------------------
+Total: $22.35

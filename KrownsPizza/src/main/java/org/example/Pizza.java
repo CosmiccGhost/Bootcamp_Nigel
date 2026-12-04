@@ -30,12 +30,28 @@ public class Pizza implements MenuItem {
         return stuffedCrust;
     }
 
+    public void setStuffedCrust(boolean stuffedCrust) {
+        this.stuffedCrust = stuffedCrust;
+    }
+
     public List<Topping> getToppings() {
         return toppings;
     }
 
-    public void addTopping(Topping topping) {
+    public boolean addTopping(Topping topping) {
+
+        for (Topping existingTopping : toppings) {
+
+            if (existingTopping.getName().equalsIgnoreCase(topping.getName())
+                    && existingTopping.getCategory().equalsIgnoreCase(topping.getCategory())) {
+
+                return false;
+            }
+        }
+
         toppings.add(topping);
+
+        return true;
     }
 
     @Override

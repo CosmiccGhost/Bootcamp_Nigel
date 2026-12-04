@@ -1,0 +1,12 @@
+===== ORDER DETAILS =====
+Medium Sprite - $2.50
+-------------------------
+12" Pizza
+Crust: Regular
+Stuffed Crust: Yes
+Toppings:
+- Extra Pepperoni
+- Extra Sausage
+Price: $18.00
+-------------------------
+Total: $20.50
